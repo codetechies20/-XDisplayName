@@ -1,16 +1,35 @@
-# React + Vite
+# Full Name Display
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A minimal React form that displays a user's full name after both required name
+fields are submitted.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+The app runs at `http://localhost:3000`, matching the Crio assessment URL.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Implementation and logic
 
-## Expanding the ESLint configuration
+- The page uses a semantic `<form>`, two controlled text `<input>` fields, and
+  a `<button type="submit">`.
+- Both inputs use the native `required` constraint, so the browser blocks an
+  empty submission. The submit handler also checks trimmed values before
+  displaying a result.
+- Valid submissions prevent a page reload and render `Full Name: First Last`
+  in a `<div>` immediately after the form.
+- Editing either input clears the previous result so it cannot become stale.
+- Minimal global styling preserves the plain browser-native appearance shown
+  in the reference image.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Validation
+
+Run `npm run lint` and `npm run build`. The Crio assessment can be run with
+`./run_assessment.sh` when the assessment script and its `assessment` folder
+are available in the project.
+
+After deployment, create `submit.txt` in this project folder with only the
+deployed URL on its single line, then run the provided assessment script.
